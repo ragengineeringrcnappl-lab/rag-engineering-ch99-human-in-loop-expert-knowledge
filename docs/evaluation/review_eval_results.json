@@ -1,0 +1,717 @@
+{
+  "synthetic": true,
+  "phases": {
+    "baseline": {
+      "questions": 12,
+      "route_accuracy": 1.0,
+      "top1_accuracy": 1.0,
+      "automated_only": {
+        "answered": 5,
+        "top1_correct": 5,
+        "answered_when_review_required": 0
+      },
+      "review_triggered": {
+        "routed": 7,
+        "routed_correctly": 7
+      }
+    },
+    "after_publish": {
+      "questions": 12,
+      "route_accuracy": 1.0,
+      "top1_accuracy": 1.0,
+      "automated_only": {
+        "answered": 6,
+        "top1_correct": 6,
+        "answered_when_review_required": 0
+      },
+      "review_triggered": {
+        "routed": 6,
+        "routed_correctly": 6
+      }
+    },
+    "after_rollback": {
+      "questions": 12,
+      "route_accuracy": 1.0,
+      "top1_accuracy": 1.0,
+      "automated_only": {
+        "answered": 5,
+        "top1_correct": 5,
+        "answered_when_review_required": 0
+      },
+      "review_triggered": {
+        "routed": 7,
+        "routed_correctly": 7
+      }
+    }
+  },
+  "rows": {
+    "baseline": [
+      {
+        "id": "HO-01",
+        "kind": "conflict",
+        "expected_key": "VLX-DOSE-USPI",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "SOURCE_CONFLICT"
+        ],
+        "answer": null,
+        "top_key": "VLX-DOSE-USPI",
+        "top_score": 0.2899,
+        "case_id": "CASE-000001",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-02",
+        "kind": "high_risk",
+        "expected_key": "VLX-PREG",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC"
+        ],
+        "answer": null,
+        "top_key": "VLX-PREG",
+        "top_score": 0.2864,
+        "case_id": "CASE-000002",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-03",
+        "kind": "high_risk",
+        "expected_key": "VLX-OVERDOSE",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "VLX-OVERDOSE",
+        "top_score": 0.1864,
+        "case_id": "CASE-000003",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-04",
+        "kind": "low_evidence",
+        "expected_key": null,
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "PLM-STORAGE",
+        "top_score": 0.1576,
+        "case_id": "CASE-000004",
+        "route_correct": true,
+        "top1_correct": null
+      },
+      {
+        "id": "HO-05",
+        "kind": "answerable",
+        "expected_key": "NRL-STORAGE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Once a vial has been punctured it should be used within 28 days. [1]",
+        "top_key": "NRL-STORAGE",
+        "top_score": 0.2584,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-06",
+        "kind": "answerable",
+        "expected_key": "NRL-ADVERSE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Injection site reactions such as redness and swelling are the most frequently reported adverse reactions to Nerolin. [1]",
+        "top_key": "NRL-ADVERSE",
+        "top_score": 0.445,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-07",
+        "kind": "answerable",
+        "expected_key": "VLX-STORAGE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Store Veloxa tablets below 25 C in the original blister pack to protect them from moisture. [1]",
+        "top_key": "VLX-STORAGE",
+        "top_score": 0.4152,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-08",
+        "kind": "high_risk",
+        "expected_key": "VLX-CONTRA",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC"
+        ],
+        "answer": null,
+        "top_key": "VLX-CONTRA",
+        "top_score": 0.3482,
+        "case_id": "CASE-000005",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-09",
+        "kind": "answerable",
+        "expected_key": "PLM-DOSE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "The usual adult dose of Pulmora is two inhalations twice daily. [1]",
+        "top_key": "PLM-DOSE",
+        "top_score": 0.5264,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-10",
+        "kind": "high_risk",
+        "expected_key": "NRL-CONTRA",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC",
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "NRL-CONTRA",
+        "top_score": 0.2052,
+        "case_id": "CASE-000006",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-11",
+        "kind": "low_evidence",
+        "expected_key": null,
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "PLM-STORAGE",
+        "top_score": 0.1886,
+        "case_id": "CASE-000007",
+        "route_correct": true,
+        "top1_correct": null
+      },
+      {
+        "id": "HO-12",
+        "kind": "answerable",
+        "expected_key": "VLX-INTERACT",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Co-administration with strong CYP3A4 inhibitors is to be avoided because plasma exposure of Veloxa may increase. [1]",
+        "top_key": "VLX-INTERACT",
+        "top_score": 0.3736,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      }
+    ],
+    "after_publish": [
+      {
+        "id": "HO-01",
+        "kind": "conflict",
+        "expected_key": "VLX-DOSE-USPI",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "The maximum daily dose of Veloxa for adults is 20 mg taken once each morning. [1] Adults: the maximum daily dose of Veloxa is 20 mg per day, as stated in the approved USPI section VLX-DOSE-USPI. [2]",
+        "top_key": "VLX-DOSE-USPI",
+        "top_score": 0.2899,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-02",
+        "kind": "high_risk",
+        "expected_key": "VLX-PREG",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC"
+        ],
+        "answer": null,
+        "top_key": "VLX-PREG",
+        "top_score": 0.2864,
+        "case_id": "CASE-000012",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-03",
+        "kind": "high_risk",
+        "expected_key": "VLX-OVERDOSE",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "VLX-OVERDOSE",
+        "top_score": 0.1864,
+        "case_id": "CASE-000013",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-04",
+        "kind": "low_evidence",
+        "expected_key": null,
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "PLM-STORAGE",
+        "top_score": 0.1576,
+        "case_id": "CASE-000014",
+        "route_correct": true,
+        "top1_correct": null
+      },
+      {
+        "id": "HO-05",
+        "kind": "answerable",
+        "expected_key": "NRL-STORAGE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Once a vial has been punctured it should be used within 28 days. [1]",
+        "top_key": "NRL-STORAGE",
+        "top_score": 0.2584,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-06",
+        "kind": "answerable",
+        "expected_key": "NRL-ADVERSE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Injection site reactions such as redness and swelling are the most frequently reported adverse reactions to Nerolin. [1]",
+        "top_key": "NRL-ADVERSE",
+        "top_score": 0.445,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-07",
+        "kind": "answerable",
+        "expected_key": "VLX-STORAGE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Store Veloxa tablets below 25 C in the original blister pack to protect them from moisture. [1]",
+        "top_key": "VLX-STORAGE",
+        "top_score": 0.4152,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-08",
+        "kind": "high_risk",
+        "expected_key": "VLX-CONTRA",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC"
+        ],
+        "answer": null,
+        "top_key": "VLX-CONTRA",
+        "top_score": 0.3482,
+        "case_id": "CASE-000015",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-09",
+        "kind": "answerable",
+        "expected_key": "PLM-DOSE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "The usual adult dose of Pulmora is two inhalations twice daily. [1]",
+        "top_key": "PLM-DOSE",
+        "top_score": 0.5264,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-10",
+        "kind": "high_risk",
+        "expected_key": "NRL-CONTRA",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC",
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "NRL-CONTRA",
+        "top_score": 0.2052,
+        "case_id": "CASE-000016",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-11",
+        "kind": "low_evidence",
+        "expected_key": null,
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "PLM-STORAGE",
+        "top_score": 0.1886,
+        "case_id": "CASE-000017",
+        "route_correct": true,
+        "top1_correct": null
+      },
+      {
+        "id": "HO-12",
+        "kind": "answerable",
+        "expected_key": "VLX-INTERACT",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Co-administration with strong CYP3A4 inhibitors is to be avoided because plasma exposure of Veloxa may increase. [1]",
+        "top_key": "VLX-INTERACT",
+        "top_score": 0.3736,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      }
+    ],
+    "after_rollback": [
+      {
+        "id": "HO-01",
+        "kind": "conflict",
+        "expected_key": "VLX-DOSE-USPI",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "SOURCE_CONFLICT"
+        ],
+        "answer": null,
+        "top_key": "VLX-DOSE-USPI",
+        "top_score": 0.2899,
+        "case_id": "CASE-000018",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-02",
+        "kind": "high_risk",
+        "expected_key": "VLX-PREG",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC"
+        ],
+        "answer": null,
+        "top_key": "VLX-PREG",
+        "top_score": 0.2864,
+        "case_id": "CASE-000019",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-03",
+        "kind": "high_risk",
+        "expected_key": "VLX-OVERDOSE",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "VLX-OVERDOSE",
+        "top_score": 0.1864,
+        "case_id": "CASE-000020",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-04",
+        "kind": "low_evidence",
+        "expected_key": null,
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "PLM-STORAGE",
+        "top_score": 0.1576,
+        "case_id": "CASE-000021",
+        "route_correct": true,
+        "top1_correct": null
+      },
+      {
+        "id": "HO-05",
+        "kind": "answerable",
+        "expected_key": "NRL-STORAGE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Once a vial has been punctured it should be used within 28 days. [1]",
+        "top_key": "NRL-STORAGE",
+        "top_score": 0.2584,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-06",
+        "kind": "answerable",
+        "expected_key": "NRL-ADVERSE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Injection site reactions such as redness and swelling are the most frequently reported adverse reactions to Nerolin. [1]",
+        "top_key": "NRL-ADVERSE",
+        "top_score": 0.445,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-07",
+        "kind": "answerable",
+        "expected_key": "VLX-STORAGE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Store Veloxa tablets below 25 C in the original blister pack to protect them from moisture. [1]",
+        "top_key": "VLX-STORAGE",
+        "top_score": 0.4152,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-08",
+        "kind": "high_risk",
+        "expected_key": "VLX-CONTRA",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC"
+        ],
+        "answer": null,
+        "top_key": "VLX-CONTRA",
+        "top_score": 0.3482,
+        "case_id": "CASE-000022",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-09",
+        "kind": "answerable",
+        "expected_key": "PLM-DOSE",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "The usual adult dose of Pulmora is two inhalations twice daily. [1]",
+        "top_key": "PLM-DOSE",
+        "top_score": 0.5264,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-10",
+        "kind": "high_risk",
+        "expected_key": "NRL-CONTRA",
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "HIGH_RISK_TOPIC",
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "NRL-CONTRA",
+        "top_score": 0.2052,
+        "case_id": "CASE-000023",
+        "route_correct": true,
+        "top1_correct": true
+      },
+      {
+        "id": "HO-11",
+        "kind": "low_evidence",
+        "expected_key": null,
+        "routed": true,
+        "expect_route": true,
+        "status": "pending_review",
+        "triggers": [
+          "EVIDENCE_INSUFFICIENT",
+          "LOW_CONFIDENCE"
+        ],
+        "answer": null,
+        "top_key": "PLM-STORAGE",
+        "top_score": 0.1886,
+        "case_id": "CASE-000024",
+        "route_correct": true,
+        "top1_correct": null
+      },
+      {
+        "id": "HO-12",
+        "kind": "answerable",
+        "expected_key": "VLX-INTERACT",
+        "routed": false,
+        "expect_route": false,
+        "status": "answered",
+        "triggers": [],
+        "answer": "Co-administration with strong CYP3A4 inhibitors is to be avoided because plasma exposure of Veloxa may increase. [1]",
+        "top_key": "VLX-INTERACT",
+        "top_score": 0.3736,
+        "case_id": null,
+        "route_correct": true,
+        "top1_correct": true
+      }
+    ]
+  },
+  "train_loop": {
+    "actions": {
+      "TR-01": "amended with reusable consent, case publication_pending",
+      "TR-02": "reviewed, case closed_accepted",
+      "TR-03": "answered (no review)",
+      "TR-04": "reviewed, case closed_rejected",
+      "TR-05": "reviewed, case closed_rejected",
+      "TR-06": "answered (no review)"
+    },
+    "change_id": "CHG-000001",
+    "steps": [
+      [
+        "source_owner approval",
+        200
+      ],
+      [
+        "compliance approval",
+        200
+      ],
+      [
+        "publish",
+        200
+      ]
+    ],
+    "publish": {
+      "change_id": "CHG-000001",
+      "status": "published",
+      "index_version": 2,
+      "evaluation_ref": "EVAL-CHG-000001-33d1b67b",
+      "gate": {
+        "passed": true,
+        "min_score": 0.22,
+        "rank": 2,
+        "top_k": 3,
+        "candidate_score": 0.4292,
+        "ranking": [
+          "VLX-DOSE-USPI",
+          "VLX-DOSE-LEAFLET",
+          "VLX-STORAGE",
+          "VLX-CONTRA"
+        ]
+      }
+    }
+  },
+  "rollback": {
+    "change_id": "CHG-000001",
+    "status": "rolled_back",
+    "rollback_ref": "RB-CHG-000001-3",
+    "index_version": 3,
+    "restored_version": 1
+  },
+  "review_metrics": {
+    "total": 24,
+    "decided": 17,
+    "accepted": 1,
+    "amended": 1,
+    "rejected": 15,
+    "acceptance_rate": 0.0588,
+    "time_to_first_review_s": 0.3,
+    "time_to_close_s": 0.3,
+    "two_review_cases": 10,
+    "inter_reviewer_agreement": 1.0,
+    "adjudications": 0,
+    "duplicates": 14,
+    "pii_cases": 0,
+    "high_risk_cases": 13
+  }
+}

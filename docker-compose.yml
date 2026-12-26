@@ -1,0 +1,129 @@
+# Chapter 99 — Human-in-the-Loop Medical Information Review. One command: `docker compose up --build`
+# Services: postgres (pgvector) -> migrate (one-shot) -> control-plane + data-plane -> frontend (nginx)
+# Host ports: UI http://localhost:8208 · control Swagger http://localhost:8116/docs · data Swagger http://localhost:8117/docs
+# Postgres on host port 5448. All content is SYNTHETIC. This is not medical advice.
+name: chapter99-human-in-loop
+
+x-shared-env: &shared-env
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-mi}:${POSTGRES_PASSWORD:-mi}@postgres:5432/${POSTGRES_DB:-medinfo}
+  IDENTITY_SECRET: ${IDENTITY_SECRET:-change-me}
+  SERVICE_SECRET: ${SERVICE_SECRET:-change-me}
+  DEMO_IDENTITY_ENABLED: ${DEMO_IDENTITY_ENABLED:-true}
+  EMBEDDING_MODEL_ID: ${EMBEDDING_MODEL_ID:-local-hash-1536}
+  EMBEDDING_DIMENSIONS: "1536"
+  FF_AZURE_EMBEDDINGS_ENABLED: ${FF_AZURE_EMBEDDINGS_ENABLED:-false}
+  FF_AZURE_CHAT_ENABLED: ${FF_AZURE_CHAT_ENABLED:-false}
+  FF_DUPLICATE_DETECTION_ENABLED: ${FF_DUPLICATE_DETECTION_ENABLED:-true}
+  FF_EVAL_GATE_ENABLED: ${FF_EVAL_GATE_ENABLED:-true}
+  AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+  AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+  AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+  AZURE_EMBEDDING_DEPLOYMENT: ${AZURE_EMBEDDING_DEPLOYMENT:-text-embedding-3-large}
+  AZURE_CHAT_DEPLOYMENT: ${AZURE_CHAT_DEPLOYMENT:-gpt-4o-mini}
+  LOW_CONFIDENCE_THRESHOLD: ${LOW_CONFIDENCE_THRESHOLD:-0.22}
+  MIN_EVIDENCE_COVERAGE: ${MIN_EVIDENCE_COVERAGE:-0.5}
+  CONFLICT_MIN_SCORE: ${CONFLICT_MIN_SCORE:-0.15}
+  DUPLICATE_WINDOW_DAYS: ${DUPLICATE_WINDOW_DAYS:-90}
+  CONTROL_PLANE_TIMEOUT_SECONDS: ${CONTROL_PLANE_TIMEOUT_SECONDS:-2.0}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mi}
+      POSTGRES_DB: ${POSTGRES_DB:-medinfo}
+    ports:
+      - "5448:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mi} -d ${POSTGRES_DB:-medinfo}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # The backend image is built once, by this service (the only one with a build section).
+  # The other backend services reuse the tag, so parallel builds of the same tag cannot collide.
+  migrate:
+    build:
+      context: ./backend
+    image: chapter99-backend:latest
+    command: ["python", "-m", "app.db.migrate"]
+    environment:
+      <<: *shared-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  control-plane:
+    image: chapter99-backend:latest
+    pull_policy: never
+    command: ["uvicorn", "app.control_plane.api:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *shared-env
+      SERVICE_NAME: control-plane
+    ports:
+      - "8116:8001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  data-plane:
+    image: chapter99-backend:latest
+    pull_policy: never
+    command: ["uvicorn", "app.data_plane.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *shared-env
+      SERVICE_NAME: data-plane
+      CONTROL_PLANE_URL: http://control-plane:8001
+      INGEST_ON_START: ${INGEST_ON_START:-true}
+    ports:
+      - "8117:8000"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8208:80"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+  # Test runner. Unit tests always; live end-to-end tests run when the stack is up.
+  # Run with: docker compose --profile test run --rm tests
+  tests:
+    image: chapter99-backend:latest
+    pull_policy: never
+    profiles: ["test"]
+    command: ["pytest", "-q", "-p", "no:cacheprovider"]
+    environment:
+      <<: *shared-env
+      CONTROL_PLANE_URL: http://control-plane:8001
+      DATA_PLANE_URL: http://data-plane:8000
+      LIVE_STACK: "1"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+volumes:
+  pgdata:

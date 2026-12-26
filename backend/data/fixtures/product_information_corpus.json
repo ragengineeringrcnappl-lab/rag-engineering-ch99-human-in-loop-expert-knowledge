@@ -1,0 +1,80 @@
+{
+  "_notice": "SYNTHETIC product information for teaching only. The products, claims and numbers are invented and are not medical advice.",
+  "corpus_version": "2026.12-synthetic-1",
+  "documents": [
+    {
+      "doc_id": "VLX-USPI",
+      "product": "Veloxa",
+      "owner": "own-kim",
+      "source_doc": "Veloxa USPI (synthetic) rev 3",
+      "sections": [
+        {"passage_key": "VLX-DOSE-USPI", "topic": "dosing", "claim_value": "20 mg per day",
+         "heading": "Dosage and administration",
+         "content": "The maximum daily dose of Veloxa for adults is 20 mg taken once each morning. Doses are not to be increased within the first two weeks of treatment. This statement is synthetic and used for teaching only."},
+        {"passage_key": "VLX-CONTRA", "topic": "contraindications", "claim_value": "severe hepatic impairment",
+         "heading": "Contraindications",
+         "content": "Veloxa must not be used in people with severe hepatic impairment. It is also contraindicated in people with a known hypersensitivity to any excipient. Synthetic content."},
+        {"passage_key": "VLX-OVERDOSE", "topic": "overdose", "claim_value": "contact poison centre",
+         "heading": "Overdose",
+         "content": "If an overdose is suspected, the patient should be referred for urgent clinical assessment and the regional poison centre should be contacted. No specific antidote is defined in this synthetic label."},
+        {"passage_key": "VLX-PREG", "topic": "pregnancy", "claim_value": "avoid unless benefit outweighs risk",
+         "heading": "Use in pregnancy",
+         "content": "Veloxa should be avoided in pregnancy unless the expected benefit clearly outweighs the risk to the fetus. Specialist review is required before any use. Synthetic content."},
+        {"passage_key": "VLX-INTERACT", "topic": "interactions", "claim_value": "avoid strong CYP3A4 inhibitors",
+         "heading": "Drug interactions",
+         "content": "Co-administration with strong CYP3A4 inhibitors is to be avoided because plasma exposure of Veloxa may increase. Grapefruit is not covered by this synthetic label section."},
+        {"passage_key": "VLX-STORAGE", "topic": "storage", "claim_value": "below 25 C",
+         "heading": "Storage",
+         "content": "Store Veloxa tablets below 25 C in the original blister pack to protect them from moisture. Synthetic content."}
+      ]
+    },
+    {
+      "doc_id": "VLX-LEAFLET",
+      "product": "Veloxa",
+      "owner": "own-kim",
+      "source_doc": "Veloxa patient leaflet (synthetic) rev 2",
+      "sections": [
+        {"passage_key": "VLX-DOSE-LEAFLET", "topic": "dosing", "claim_value": "15 mg per day",
+         "heading": "How much to take",
+         "content": "Adults usually take no more than 15 mg of Veloxa each day. Your clinician will decide the right dose for you. This leaflet text is synthetic and was written to disagree with the USPI for the conflict exercise."}
+      ]
+    },
+    {
+      "doc_id": "NRL-SPC",
+      "product": "Nerolin",
+      "owner": "own-lee",
+      "source_doc": "Nerolin SPC (synthetic) rev 5",
+      "sections": [
+        {"passage_key": "NRL-DOSE", "topic": "dosing", "claim_value": "2 mg weekly",
+         "heading": "Posology",
+         "content": "The usual dose of Nerolin injection is 2 mg given once weekly under clinic supervision. The maximum weekly dose is 2 mg. Synthetic content."},
+        {"passage_key": "NRL-ADVERSE", "topic": "adverse_reactions", "claim_value": "injection site reactions",
+         "heading": "Adverse reactions",
+         "content": "Injection site reactions such as redness and swelling are the most frequently reported adverse reactions to Nerolin. They are usually mild. Synthetic content."},
+        {"passage_key": "NRL-STORAGE", "topic": "storage", "claim_value": "refrigerate 2-8 C",
+         "heading": "Storage and handling",
+         "content": "Store unopened Nerolin vials refrigerated at 2 to 8 C. Do not freeze. Once a vial has been punctured it should be used within 28 days. Synthetic content."},
+        {"passage_key": "NRL-CONTRA", "topic": "contraindications", "claim_value": "hypersensitivity",
+         "heading": "Contraindications",
+         "content": "Nerolin is contraindicated in people with a known hypersensitivity to the active substance. Synthetic content."}
+      ]
+    },
+    {
+      "doc_id": "PLM-SPC",
+      "product": "Pulmora",
+      "owner": "own-kim",
+      "source_doc": "Pulmora SmPC (synthetic) rev 4",
+      "sections": [
+        {"passage_key": "PLM-DOSE", "topic": "dosing", "claim_value": "2 inhalations twice daily",
+         "heading": "Dosage",
+         "content": "The usual adult dose of Pulmora is two inhalations twice daily. Patients should rinse the mouth after each use. Synthetic content."},
+        {"passage_key": "PLM-STORAGE", "topic": "storage", "claim_value": "do not puncture",
+         "heading": "Storage",
+         "content": "Do not puncture the Pulmora canister or expose it to temperatures above 50 C. Synthetic content."},
+        {"passage_key": "PLM-PEDS", "topic": "pediatric", "claim_value": "not studied under 4 years",
+         "heading": "Paediatric use",
+         "content": "The safety and effectiveness of Pulmora have not been established in children under 4 years of age. Specialist review is required for any paediatric question. Synthetic content."}
+      ]
+    }
+  ]
+}

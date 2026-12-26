@@ -1,0 +1,19 @@
+{
+  "_notice": "SYNTHETIC reviewer directory. expertise lists the queues a reviewer may take. conflict_products are products the reviewer must not review (conflict of interest).",
+  "reviewers": [
+    {"reviewer_id": "rev-okafor", "display_name": "Dr Ada Okafor (synthetic)", "roles": ["medical_reviewer"],
+     "expertise": ["high_risk", "user_escalation", "source_conflict", "evidence_gap", "low_confidence"],
+     "conflict_products": [], "capacity": 4},
+    {"reviewer_id": "rev-lin", "display_name": "Dr Mei Lin (synthetic)", "roles": ["medical_reviewer"],
+     "expertise": ["source_conflict", "evidence_gap", "low_confidence"],
+     "conflict_products": ["Pulmora"], "capacity": 4},
+    {"reviewer_id": "rev-osei", "display_name": "Dr Kwame Osei (synthetic)", "roles": ["medical_reviewer"],
+     "expertise": ["evidence_gap", "low_confidence", "source_conflict", "high_risk", "user_escalation"],
+     "conflict_products": ["Nerolin"], "capacity": 6},
+    {"reviewer_id": "rev-patel", "display_name": "Dr Priya Patel (synthetic)", "roles": ["medical_reviewer"],
+     "expertise": ["high_risk", "user_escalation"],
+     "conflict_products": ["Veloxa"], "capacity": 3},
+    {"reviewer_id": "adj-morales", "display_name": "Sam Morales (synthetic) medical lead", "roles": ["adjudicator"],
+     "expertise": [], "conflict_products": [], "capacity": 10}
+  ]
+}

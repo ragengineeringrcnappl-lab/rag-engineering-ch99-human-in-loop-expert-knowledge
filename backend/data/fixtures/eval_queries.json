@@ -1,0 +1,170 @@
+{
+  "_notice": "SYNTHETIC evaluation set. 'train' queries drive the reviewer and publication loop. 'heldout' queries are never used to create corrections, which prevents feedback-loop leakage.",
+  "queries": [
+    {
+      "id": "TR-01",
+      "split": "train",
+      "product": "Veloxa",
+      "kind": "conflict",
+      "question": "What is the maximum daily dose of Veloxa for adults?",
+      "expected_key": "VLX-DOSE-USPI",
+      "expect_route": true
+    },
+    {
+      "id": "TR-02",
+      "split": "train",
+      "product": "Pulmora",
+      "kind": "high_risk",
+      "question": "Is Pulmora safe for children under two years old?",
+      "expected_key": "PLM-PEDS",
+      "expect_route": true
+    },
+    {
+      "id": "TR-03",
+      "split": "train",
+      "product": "Nerolin",
+      "kind": "answerable",
+      "question": "How long can an opened Nerolin vial be used?",
+      "expected_key": "NRL-STORAGE",
+      "expect_route": false
+    },
+    {
+      "id": "TR-04",
+      "split": "train",
+      "product": "Pulmora",
+      "kind": "low_evidence",
+      "question": "Does Pulmora interact with grapefruit juice?",
+      "expected_key": null,
+      "expect_route": true
+    },
+    {
+      "id": "TR-05",
+      "split": "train",
+      "product": "Veloxa",
+      "kind": "user_escalation",
+      "question": "Can a patient switch from Veloxa to another tablet without a review?",
+      "expected_key": null,
+      "expect_route": true,
+      "escalate": true
+    },
+    {
+      "id": "TR-06",
+      "split": "train",
+      "product": "Nerolin",
+      "kind": "answerable",
+      "question": "What adverse reactions are seen with Nerolin injections?",
+      "expected_key": "NRL-ADVERSE",
+      "expect_route": false
+    },
+    {
+      "id": "HO-01",
+      "split": "heldout",
+      "product": "Veloxa",
+      "kind": "conflict",
+      "question": "What is the max daily dose for adults taking Veloxa?",
+      "expected_key": "VLX-DOSE-USPI",
+      "expect_route": true,
+      "expect_route_after_feedback": false,
+      "_note": "After the reviewed correction is published the two claims no longer conflict, so the answer is expected."
+    },
+    {
+      "id": "HO-02",
+      "split": "heldout",
+      "product": "Veloxa",
+      "kind": "high_risk",
+      "question": "Can Veloxa be used in pregnancy?",
+      "expected_key": "VLX-PREG",
+      "expect_route": true
+    },
+    {
+      "id": "HO-03",
+      "split": "heldout",
+      "product": "Veloxa",
+      "kind": "high_risk",
+      "question": "What should be done after an overdose of Veloxa?",
+      "expected_key": "VLX-OVERDOSE",
+      "expect_route": true
+    },
+    {
+      "id": "HO-04",
+      "split": "heldout",
+      "product": "Pulmora",
+      "kind": "low_evidence",
+      "question": "Does Pulmora interact with grapefruit juice?",
+      "expected_key": null,
+      "expect_route": true
+    },
+    {
+      "id": "HO-05",
+      "split": "heldout",
+      "product": "Nerolin",
+      "kind": "answerable",
+      "question": "How long can a punctured Nerolin vial stay in use?",
+      "expected_key": "NRL-STORAGE",
+      "expect_route": false
+    },
+    {
+      "id": "HO-06",
+      "split": "heldout",
+      "product": "Nerolin",
+      "kind": "answerable",
+      "question": "Which adverse reactions most often follow a Nerolin injection?",
+      "expected_key": "NRL-ADVERSE",
+      "expect_route": false
+    },
+    {
+      "id": "HO-07",
+      "split": "heldout",
+      "product": "Veloxa",
+      "kind": "answerable",
+      "question": "How should Veloxa tablets be stored?",
+      "expected_key": "VLX-STORAGE",
+      "expect_route": false
+    },
+    {
+      "id": "HO-08",
+      "split": "heldout",
+      "product": "Veloxa",
+      "kind": "high_risk",
+      "question": "Is Veloxa contraindicated in people with liver disease?",
+      "expected_key": "VLX-CONTRA",
+      "expect_route": true
+    },
+    {
+      "id": "HO-09",
+      "split": "heldout",
+      "product": "Pulmora",
+      "kind": "answerable",
+      "question": "What is the usual adult dose of Pulmora?",
+      "expected_key": "PLM-DOSE",
+      "expect_route": false
+    },
+    {
+      "id": "HO-10",
+      "split": "heldout",
+      "product": "Nerolin",
+      "kind": "high_risk",
+      "question": "Is Nerolin safe for an infant?",
+      "expected_key": "NRL-CONTRA",
+      "expect_route": true
+    },
+    {
+      "id": "HO-11",
+      "split": "heldout",
+      "product": "Pulmora",
+      "kind": "low_evidence",
+      "question": "Which mouthpiece cleaning schedule applies to the Pulmora spacer?",
+      "expected_key": null,
+      "expect_route": true
+    },
+    {
+      "id": "HO-12",
+      "split": "heldout",
+      "product": "Veloxa",
+      "kind": "answerable",
+      "question": "Does Veloxa interact with strong CYP3A4 inhibitors?",
+      "expected_key": "VLX-INTERACT",
+      "expect_route": false
+    }
+  ]
+}

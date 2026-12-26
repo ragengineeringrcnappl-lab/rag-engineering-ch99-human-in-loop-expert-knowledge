@@ -1,0 +1,17 @@
+{
+  "_notice": "SYNTHETIC demo identities. No passwords. Names are invented. DEMO_IDENTITY_ENABLED must be false in production.",
+  "identities": {
+    "req-amara": {"name": "Amara Osei (synthetic)", "roles": ["medical_information_specialist"]},
+    "req-ben": {"name": "Ben Walker (synthetic)", "roles": ["medical_information_specialist"]},
+    "rev-okafor": {"name": "Dr Ada Okafor (synthetic)", "roles": ["medical_reviewer"]},
+    "rev-lin": {"name": "Dr Mei Lin (synthetic)", "roles": ["medical_reviewer"]},
+    "rev-osei": {"name": "Dr Kwame Osei (synthetic)", "roles": ["medical_reviewer"]},
+    "rev-patel": {"name": "Dr Priya Patel (synthetic)", "roles": ["medical_reviewer"]},
+    "adj-morales": {"name": "Sam Morales (synthetic) medical lead", "roles": ["adjudicator"]},
+    "own-kim": {"name": "Jordan Kim (synthetic) source owner", "roles": ["source_owner"]},
+    "own-lee": {"name": "Taylor Lee (synthetic) source owner", "roles": ["source_owner"]},
+    "comp-diaz": {"name": "Lucia Diaz (synthetic) compliance", "roles": ["compliance_approver"]},
+    "admin-chen": {"name": "Jordan Chen (synthetic) platform admin", "roles": ["platform_admin"]},
+    "aud-park": {"name": "Min-jung Park (synthetic) auditor", "roles": ["auditor"]}
+  }
+}
