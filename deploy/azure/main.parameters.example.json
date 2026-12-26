@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "<set-me>"
+    },
+    "prefix": {
+      "value": "hil"
+    },
+    "controlImage": {
+      "value": "<set-me>"
+    },
+    "dataImage": {
+      "value": "<set-me>"
+    },
+    "uiImage": {
+      "value": "<set-me>"
+    },
+    "dbAdminPassword": {
+      "value": "<set-me-secret>"
+    },
+    "identitySecret": {
+      "value": "<set-me-secret>"
+    },
+    "serviceSecret": {
+      "value": "<set-me-secret>"
+    }
+  }
+}
